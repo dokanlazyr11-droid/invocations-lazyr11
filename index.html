@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Album des invocations — lazyr11</title>
+<meta name="description" content="L'album des invocations du live twitch.tv/lazyr11 : cartes Pokémon, persos d'anime et de jeu vidéo invoqués par les viewers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fond: #0a0f1c; --panneau: #121a2e; --panneau2: #18223a; --bord: #2a3552;
+    --or1: #fff4c2; --or2: #ecc964; --or3: #b98f2c; --texte: #ece6d6; --doux: #a9a38f;
+    --t0: #a7b4c2; --t1: #3b8cff; --t2: #b04bff; --t3: #ffb020; --t4: #ff3b6b;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--fond); }
+  body { margin: 0; color: var(--texte); font: 500 16px/1.45 "Alegreya Sans", system-ui, sans-serif; min-height: 100vh;
+    background: radial-gradient(ellipse at 50% -10%, #1d2b52 0, transparent 60%), radial-gradient(circle at 85% 30%, #2a174455 0, transparent 40%), var(--fond); }
+  a { color: var(--or2); }
+  h1, h2, h3 { font-family: Cinzel, Georgia, serif; margin: 0; }
+  .centre { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+
+  header { padding: 22px 0 14px; border-bottom: 1px solid var(--bord); background: linear-gradient(180deg, #0d1426, transparent); }
+  .tete { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
+  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+  .logo .sceau { font-size: 34px; color: var(--or2); filter: drop-shadow(0 0 8px #ecc96488); }
+  .logo h1 { font-size: 26px; background: linear-gradient(180deg, var(--or1), var(--or2) 55%, var(--or3)); -webkit-background-clip: text; background-clip: text; color: transparent; letter-spacing: .03em; }
+  .logo small { display: block; color: var(--doux); font-size: 14px; letter-spacing: .04em; }
+  form.cherche { display: flex; gap: 8px; }
+  input, select, button { font: inherit; color: var(--texte); background: var(--panneau2); border: 1px solid var(--bord); border-radius: 10px; padding: 9px 12px; }
+  input:focus, select:focus { outline: 2px solid var(--or3); outline-offset: 1px; }
+  button { cursor: pointer; background: linear-gradient(180deg, #3a2f12, #241d0c); border-color: var(--or3); color: var(--or1); font-weight: 700; }
+  button:hover { filter: brightness(1.2); }
+
+  .carte-bloc { background: var(--panneau); border: 1px solid var(--bord); border-radius: 16px; padding: 18px 20px; margin: 18px 0; }
+  .muet { color: var(--doux); }
+  .regles { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 12px; }
+  .regles div { background: var(--panneau2); border-radius: 12px; padding: 12px 14px; }
+  .regles b { color: var(--or2); }
+  .chances { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .puce { display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border-radius: 99px; font-weight: 800; font-size: 14px; color: #111; }
+  .puce.t0 { background: var(--t0); } .puce.t1 { background: var(--t1); color: #fff; } .puce.t2 { background: var(--t2); color: #fff; }
+  .puce.t3 { background: var(--t3); } .puce.t4 { background: linear-gradient(90deg, #ff3b6b, #ffd23b, #3bffb4, #3b8cff, #c03bff); }
+
+  table.classement { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  .classement th { text-align: left; color: var(--doux); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; padding: 6px 8px; }
+  .classement td { padding: 8px; border-top: 1px solid var(--bord); }
+  .classement tr.lien { cursor: pointer; } .classement tr.lien:hover td { background: var(--panneau2); }
+  .classement .rang { width: 44px; font-family: Cinzel, serif; color: var(--or2); }
+  .classement .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+  .profil { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
+  .profil h2 { font-size: 32px; color: var(--or1); }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px; }
+  .stat { background: var(--panneau2); border-radius: 12px; padding: 7px 14px; text-align: center; min-width: 96px; }
+  .stat b { display: block; font-size: 21px; color: var(--or1); font-variant-numeric: tabular-nums; }
+  .stat span { font-size: 13px; color: var(--doux); }
+  .partager { margin-left: auto; }
+
+  .onglets { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 0; }
+  .onglet { flex: 1 1 200px; text-align: left; background: var(--panneau); border: 1px solid var(--bord); color: var(--texte); border-radius: 14px; padding: 12px 14px; }
+  .onglet.actif { border-color: var(--or2); box-shadow: 0 0 0 1px var(--or3), 0 0 18px #ecc96433; background: var(--panneau2); }
+  .onglet .titre { font-family: Cinzel, serif; font-weight: 700; color: var(--or1); }
+  .onglet .compte { font-size: 14px; color: var(--doux); }
+  .barre { height: 7px; border-radius: 9px; background: #0006; margin-top: 7px; overflow: hidden; }
+  .barre i { display: block; height: 100%; min-width: 2px; background: linear-gradient(90deg, var(--or3), var(--or1)); border-radius: 9px; }
+
+  .outils { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 12px 0; background: linear-gradient(180deg, var(--fond) 75%, transparent); }
+  .segments { display: inline-flex; border: 1px solid var(--bord); border-radius: 10px; overflow: hidden; }
+  .segments button { border: 0; border-radius: 0; background: var(--panneau2); color: var(--doux); font-weight: 700; }
+  .segments button.on { background: linear-gradient(180deg, #3a2f12, #241d0c); color: var(--or1); }
+  .outils input { flex: 1 1 200px; }
+  .raretes { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 10px; }
+
+  details.groupe { background: var(--panneau); border: 1px solid var(--bord); border-radius: 14px; margin: 10px 0; }
+  details.groupe > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 11px 14px; }
+  details.groupe > summary::-webkit-details-marker { display: none; }
+  details.groupe > summary::before { content: "▸"; color: var(--or2); transition: transform .2s; }
+  details.groupe[open] > summary::before { transform: rotate(90deg); }
+  summary .nomg { font-weight: 800; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  summary .logo-set { height: 26px; max-width: 90px; object-fit: contain; }
+  summary .cpt { font-variant-numeric: tabular-nums; color: var(--doux); font-size: 14px; white-space: nowrap; }
+  summary .mini { width: 90px; } summary .mini .barre { margin: 0; }
+  h3.serie { font-size: 17px; color: var(--or2); margin: 26px 2px 6px; letter-spacing: .04em; }
+
+  .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 12px; padding: 4px 14px 16px; }
+  .tuile { position: relative; cursor: pointer; text-align: center; }
+  .tuile .img { position: relative; border-radius: 10px; overflow: hidden; border: 3px solid var(--c); background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--c) 30%, #000), #070b14 80%); }
+  .tuile.carte .img { aspect-ratio: 5/7; border-width: 2px; }
+  .tuile.portrait .img { aspect-ratio: 2/3; }
+  .tuile.figurine .img { aspect-ratio: 3/4; }
+  .tuile img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 20%; }
+  .tuile.carte img, .tuile.figurine img { object-fit: contain; }
+  .tuile.figurine img { padding: 6px; object-position: 50% 50%; }
+  .tuile.possede .img { box-shadow: 0 0 12px color-mix(in srgb, var(--c) 70%, transparent); }
+  .tuile.manque .img img { filter: grayscale(1) brightness(.33); }
+  .tuile.manque .img::after { content: "?"; position: absolute; inset: 0; display: grid; place-items: center; font: 900 40px Cinzel, serif; color: #ffffff55; }
+  .tuile.manque .img { border-color: #2c3448; }
+  .tuile .n { position: absolute; right: 5px; top: 5px; background: #000c; color: var(--or1); border-radius: 8px; padding: 0 7px; font-weight: 800; font-size: 13px; }
+  .tuile .nom { font-size: 13.5px; font-weight: 700; margin-top: 5px; line-height: 1.2; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .tuile.manque .nom { color: var(--doux); font-weight: 500; }
+  .tuile:hover .img { transform: translateY(-2px); transition: transform .15s; }
+  .vide { padding: 14px; color: var(--doux); }
+  .plus { display: block; margin: 0 auto 16px; }
+
+  #modale { position: fixed; inset: 0; z-index: 20; background: #000b; display: none; place-items: center; padding: 20px; }
+  #modale.on { display: grid; }
+  #modale .boite { background: var(--panneau); border: 1px solid var(--or3); border-radius: 18px; padding: 18px; max-width: 420px; width: 100%; text-align: center; box-shadow: 0 0 40px #000; }
+  #modale img { max-width: 100%; max-height: 60vh; border-radius: 12px; }
+  #modale .manque img { filter: grayscale(1) brightness(.4); }
+  #modale h3 { margin: 10px 0 4px; color: var(--or1); font-size: 22px; }
+  footer { color: var(--doux); font-size: 13px; text-align: center; padding: 30px 0 40px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="centre tete">
+    <a class="logo" href="#"><span class="sceau">✦</span><div><h1>Album des invocations</h1><small id="sous-titre">le live de lazyr11</small></div></a>
+    <form class="cherche" id="cherche"><input id="pseudo" placeholder="Ton pseudo Twitch" autocomplete="off" aria-label="Pseudo Twitch"><button>Voir l'album</button></form>
+  </div>
+</header>
+<main class="centre" id="app"><p class="muet" style="padding:30px 0">Chargement de l'album…</p></main>
+<div id="modale"><div class="boite"></div></div>
+<footer class="centre" id="pied"></footer>
+<script>
+const TN = ['Commune', 'Rare', 'Épique', 'Légendaire', 'Mythique'];
+const TC = ['#a7b4c2', '#3b8cff', '#b04bff', '#ffb020', '#ff3b6b'];
+const TCG = 'https://assets.tcgdex.net/fr/', ANI = 'https://s4.anilist.co/file/anilistcdn/character/large/';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const nf = n => n.toLocaleString('fr-FR');
+// même calcul que le bot (bot.mjs, codeObjet) : code à taper dans !echange / !donne
+const sansAccent = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const slug = t => sansAccent(t).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+function codeObjet(cle) {
+  const i = cle.indexOf(':'), cat = cle.slice(0, i), reste = cle.slice(i + 1);
+  if (cat === 'carte') return reste.toLowerCase();
+  if (cat === 'anime') return 'a' + reste;
+  return (cat === 'jeu' ? 'j-' : 'p-') + slug(reste.split('|')[0]);
+}
+const app = document.getElementById('app');
+let J = null;                // joueurs.json
+const CAT = {};              // catalogues chargés
+const etat = { onglet: 'carte', filtre: 'tout', rarete: -1, texte: '' };
+
+async function charger(nom) {
+  const r = await fetch(`data/${nom}.json?v=${Math.floor(Date.now() / 60000)}`);
+  if (!r.ok) throw new Error(nom + ' ' + r.status);
+  return r.json();
+}
+async function catalogue(id) {
+  if (CAT[id]) return CAT[id];
+  const brut = await charger({ carte: 'cartes', anime: 'anime', jeu: 'jeu', perso: 'perso' }[id]);
+  // On met tout au même format : groupes [{titre, sousTitre?, logo?, items:[{cle, nom, serie, img, grand, t, forme}]}]
+  let groupes = [];
+  if (id === 'carte') {
+    for (const [, nomSerie, sets] of brut) sets.forEach(([setId, nomSet, logo, cartes], i) => groupes.push({
+      serie: i === 0 ? nomSerie : null, titre: nomSet, logo: logo ? logo + '.webp' : null,
+      items: cartes.map(([cid, nom, img, t]) => ({ cle: 'carte:' + cid, nom, serie: nomSet, img: TCG + img + '/low.webp', grand: TCG + img + '/high.webp', t, forme: 'carte' })),
+    }));
+  } else if (id === 'anime') {
+    groupes = [4, 3, 2, 1, 0].map(t => ({ titre: `${TN[t]}s`, sousTitre: { 4: 'top 50 des persos les plus aimés', 3: 'top 51 à 300', 2: 'top 301 à 1 000', 1: 'top 1 001 à 2 500', 0: 'top 2 501 à 5 000' }[t], t,
+      items: brut.filter(a => a[5] === t).map(([aid, nom, serie, img, rang]) => {
+        const url = img.startsWith('http') ? img : ANI + img;
+        return { cle: 'anime:' + aid, nom, serie: `${serie} · #${rang}`, img: url.replace('/large/', '/medium/'), grand: url, t, forme: 'portrait' };
+      }) }));
+  } else if (id === 'jeu') {
+    const parSerie = new Map();
+    for (const [nom, serie, img, t, forme, ordre] of brut) { if (!parSerie.has(serie)) parSerie.set(serie, []); parSerie.get(serie).push({ cle: `jeu:${nom}|${serie}`, nom, serie: ordre ? `${serie} · n°${ordre}` : serie, img, grand: img, t, forme: forme || 'figurine' }); }
+    groupes = [...parSerie].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])).map(([titre, items]) => ({ titre, items }));
+  } else {
+    groupes = [{ titre: 'Invocations spéciales', items: brut.map(([nom, serie, img, t, forme]) => ({ cle: 'perso:' + nom, nom, serie, img, grand: img, t, forme })) }];
+  }
+  const total = groupes.reduce((n, g) => n + g.items.length, 0);
+  return (CAT[id] = { groupes, total });
+}
+
+// ------------------------------------------------------------------ accueil
+function accueil() {
+  document.title = 'Album des invocations — ' + J.chaine;
+  const liste = Object.entries(J.joueurs).map(([login, j]) => ({ login, ...j, uniques: Object.keys(j.items).length })).sort((a, b) => b.score - a.score || b.uniques - a.uniques);
+  const tot = Object.values(J.chances).reduce((a, b) => a + b, 0);
+  app.innerHTML = `
+  <section class="carte-bloc">
+    <h2 style="color:var(--or1);font-size:22px">Comment ça marche ?</h2>
+    <div class="regles">
+      <div><b>!invoque</b> dans le chat de <a href="https://twitch.tv/${esc(J.chaine)}" target="_blank" rel="noopener">twitch.tv/${esc(J.chaine)}</a> invoque une carte Pokémon, un perso d'anime ou de jeu vidéo.</div>
+      <div><b>Reste sur le live</b> : 1 invocation toutes les ${J.minutesParInvocation} min de présence, ${J.chargesMax} max en réserve (<b>!charges</b>).</div>
+      <div><b>!album</b> te donne le lien de ton album : tout ce que tu as invoqué… et tout ce qui te manque.</div>
+      <div><b>Échange</b> avec les autres : <b>!echange @pseudo</b> ta carte <b>contre</b> la sienne (l'autre tape <b>!accepte</b>), ou offre avec <b>!donne @pseudo</b> carte. Le code d'échange de chaque objet est dans sa fiche.</div>
+    </div>
+    <div class="chances">${['commun', 'rare', 'epique', 'legendaire', 'mythique'].map((k, i) => `<span class="puce t${i}">${TN[i]} ${Math.round(J.chances[k] / tot * 1000) / 10} %</span>`).join('')}</div>
+  </section>
+  <section class="carte-bloc">
+    <h2 style="color:var(--or1);font-size:22px">Classement des invocateurs</h2>
+    ${liste.length ? `<table class="classement"><thead><tr><th>#</th><th>Invocateur</th><th class="num">Points</th><th class="num">Uniques</th><th class="num">Invocations</th></tr></thead><tbody>
+      ${liste.slice(0, 200).map((j, i) => `<tr class="lien" data-l="${esc(j.login)}"><td class="rang">${i + 1}</td><td><b>${esc(j.nom)}</b></td><td class="num">${nf(j.score)}</td><td class="num">${nf(j.uniques)}</td><td class="num">${nf(j.total)}</td></tr>`).join('')}
+    </tbody></table>` : '<p class="muet">Personne n\'a encore rien invoqué. Sois le premier : tape !invoque dans le chat !</p>'}
+  </section>`;
+  app.querySelectorAll('tr.lien').forEach(tr => tr.onclick = () => location.hash = tr.dataset.l);
+}
+
+// ------------------------------------------------------------------ album d'un joueur
+async function albumJoueur(login) {
+  const j = J.joueurs[login];
+  if (!j) {
+    const proches = Object.keys(J.joueurs).filter(l => l.includes(login) || login.includes(l)).slice(0, 8);
+    app.innerHTML = `<section class="carte-bloc"><h2 style="color:var(--or1)">Pas d'album pour « ${esc(login)} »</h2>
+      <p class="muet">Il faut avoir fait au moins une <b>!invoque</b> dans le chat. L'album se met à jour toutes les quelques minutes pendant le live.</p>
+      ${proches.length ? `<p>Tu cherchais peut-être : ${proches.map(l => `<a href="#${esc(l)}">${esc(J.joueurs[l].nom)}</a>`).join(', ')}</p>` : ''}
+      <p><a href="#">← Retour au classement</a></p></section>`;
+    return;
+  }
+  document.title = `Album de ${j.nom} — invocations ${J.chaine}`;
+  const classement = Object.entries(J.joueurs).sort((a, b) => b[1].score - a[1].score).findIndex(([l]) => l === login) + 1;
+  const h = Math.floor(j.totalMinutes / 60), m = j.totalMinutes % 60;
+  app.innerHTML = `
+  <section class="carte-bloc profil">
+    <h2>${esc(j.nom)}</h2>
+    <div class="stats">
+      <div class="stat"><b>${nf(j.score)}</b><span>points · ${classement}<sup>e</sup></span></div>
+      <div class="stat"><b>${nf(Object.keys(j.items).length)}</b><span>uniques</span></div>
+      <div class="stat"><b>${nf(j.total)}</b><span>invocations</span></div>
+      ${j.charges != null ? `<div class="stat"><b>🔮 ${j.charges}</b><span>en réserve</span></div>` : ''}
+      ${j.totalMinutes ? `<div class="stat"><b>${h ? h + ' h ' : ''}${m} min</b><span>de live</span></div>` : ''}
+    </div>
+    <button class="partager" id="partager">Copier le lien</button>
+  </section>
+  <div class="onglets" id="onglets"></div>
+  <div class="outils">
+    <div class="segments" id="segments">${[['tout', 'Tout'], ['possede', 'Possédés'], ['double', 'Doubles'], ['manque', 'Manquants']].map(([k, l]) => `<button data-f="${k}" class="${etat.filtre === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+    <select id="rarete"><option value="-1">Toutes les raretés</option>${TN.map((n, i) => `<option value="${i}" ${etat.rarete === i ? 'selected' : ''}>${n}</option>`).join('')}</select>
+    <input id="recherche" placeholder="Chercher un nom (Pikachu, Gojo, Link…)" value="${esc(etat.texte)}">
+  </div>
+  <div class="raretes" id="raretes"></div>
+  <div id="contenu"><p class="muet">Chargement du catalogue…</p></div>`;
+  document.getElementById('partager').onclick = e => { navigator.clipboard?.writeText(location.href); e.target.textContent = 'Lien copié ✓'; };
+  document.querySelectorAll('#segments button').forEach(b => b.onclick = () => { etat.filtre = b.dataset.f; document.querySelectorAll('#segments button').forEach(x => x.classList.toggle('on', x === b)); afficher(j); });
+  document.getElementById('rarete').onchange = e => { etat.rarete = +e.target.value; afficher(j); };
+  let minuterie; document.getElementById('recherche').oninput = e => { clearTimeout(minuterie); minuterie = setTimeout(() => { etat.texte = e.target.value.trim(); afficher(j); }, 250); };
+  await onglets(j);
+  afficher(j);
+}
+
+async function onglets(j) {
+  const cats = [['carte', 'Cartes Pokémon'], ['anime', "Persos d'anime"], ['jeu', 'Persos de jeu vidéo'], ['perso', 'Invocations spéciales']];
+  const dispo = [];
+  for (const [id, titre] of cats) {
+    let c; try { c = await catalogue(id); } catch { continue; }
+    if (!c.total) continue;
+    const possedes = Object.keys(j.items).filter(k => k.startsWith(id + ':')).length;
+    dispo.push([id, titre, possedes, c.total]);
+  }
+  if (!dispo.some(([id]) => id === etat.onglet)) etat.onglet = dispo[0]?.[0];
+  const el = document.getElementById('onglets');
+  el.innerHTML = dispo.map(([id, titre, p, t]) => `<button class="onglet ${id === etat.onglet ? 'actif' : ''}" data-o="${id}">
+    <div class="titre">${titre}</div><div class="compte">${nf(p)} / ${nf(t)} · ${(p / t * 100).toLocaleString('fr-FR', { maximumFractionDigits: p / t < 0.01 ? 2 : 1 })} %</div>
+    <div class="barre"><i style="width:${Math.min(100, p / t * 100)}%"></i></div></button>`).join('');
+  el.querySelectorAll('.onglet').forEach(b => b.onclick = () => { etat.onglet = b.dataset.o; el.querySelectorAll('.onglet').forEach(x => x.classList.toggle('actif', x === b)); afficher(j); });
+}
+
+const normal = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+function tuile(it, n) {
+  return `<div class="tuile ${it.forme} ${n ? 'possede' : 'manque'}" style="--c:${TC[it.t]}" data-k="${esc(it.cle)}">
+    <div class="img"><img loading="lazy" referrerpolicy="no-referrer" src="${esc(it.img)}" alt="">${n > 1 ? `<span class="n">x${n}</span>` : ''}</div>
+    <div class="nom">${esc(it.nom)}</div></div>`;
+}
+
+async function afficher(j) {
+  const c = await catalogue(etat.onglet);
+  const q = normal(etat.texte);
+  const garde = it => (etat.rarete < 0 || it.t === etat.rarete) && (!q || normal(it.nom).includes(q) || normal(it.serie || '').includes(q)) &&
+    (etat.filtre === 'tout' || (etat.filtre === 'double' ? (j.items[it.cle] || 0) >= 2 : (etat.filtre === 'possede') === !!j.items[it.cle]));
+  // compteurs par rareté (onglet courant)
+  const parT = TN.map(() => [0, 0]);
+  for (const g of c.groupes) for (const it of g.items) { parT[it.t][1]++; if (j.items[it.cle]) parT[it.t][0]++; }
+  document.getElementById('raretes').innerHTML = parT.map(([p, t], i) => t ? `<span class="puce t${i}">${TN[i]} ${nf(p)}/${nf(t)}</span>` : '').reverse().join('');
+
+  const html = [];
+  let index = 0;
+  for (const g of c.groupes) {
+    g._filtre = null; g._index = -1;
+    const items = g.items.filter(garde);
+    const possedes = g.items.reduce((n, it) => n + (j.items[it.cle] ? 1 : 0), 0);
+    if (g.serie && (items.length || !q)) html.push(`<h3 class="serie">${esc(g.serie)}</h3>`);
+    if (!items.length) continue;
+    // ouvert par défaut : petits groupes, groupes avec des prises, ou recherche en cours
+    const ouvert = q || etat.filtre === 'possede' || etat.filtre === 'double' || g.items.length <= 60 || (etat.onglet !== 'carte' && g.t >= 3) || (etat.onglet === 'carte' && possedes > 0 && etat.filtre !== 'manque');
+    html.push(`<details class="groupe" data-g="${index}" ${ouvert ? 'open' : ''}><summary>
+      ${g.logo ? `<img class="logo-set" loading="lazy" src="${esc(g.logo)}" alt="" onerror="this.remove()">` : ''}
+      <span class="nomg">${esc(g.titre)}${g.sousTitre ? ` <span class="muet" style="font-weight:500">· ${esc(g.sousTitre)}</span>` : ''}</span>
+      <span class="cpt">${nf(possedes)} / ${nf(g.items.length)}</span><span class="mini"><span class="barre"><i style="width:${possedes / g.items.length * 100}%"></i></span></span>
+      </summary><div class="grille"></div></details>`);
+    g._filtre = items; g._index = index++;
+  }
+  const cont = document.getElementById('contenu');
+  cont.innerHTML = html.length ? html.join('') : '<p class="vide">Rien à afficher avec ces filtres.</p>';
+  const parIndex = c.groupes.filter(g => g._filtre?.length && cont.querySelector(`[data-g="${g._index}"]`));
+  for (const d of cont.querySelectorAll('details.groupe')) {
+    const g = parIndex.find(x => x._index === +d.dataset.g);
+    const remplir = () => {
+      if (d.dataset.ok) return; d.dataset.ok = 1;
+      const grille = d.querySelector('.grille');
+      let fait = 0;
+      const lot = () => { // rendu par paquets de 300 pour les gros groupes
+        grille.insertAdjacentHTML('beforeend', g._filtre.slice(fait, fait + 300).map(it => tuile(it, j.items[it.cle] || 0)).join(''));
+        fait += 300;
+        d.querySelector('.plus')?.remove();
+        if (fait < g._filtre.length) { const b = document.createElement('button'); b.className = 'plus'; b.textContent = `Afficher plus (${nf(g._filtre.length - fait)} restants)`; b.onclick = lot; d.appendChild(b); }
+      };
+      lot();
+    };
+    if (d.open) remplir();
+    d.addEventListener('toggle', () => d.open && remplir());
+  }
+  cont.onclick = e => {
+    const t = e.target.closest('.tuile'); if (!t) return;
+    const it = c.groupes.flatMap(g => g._filtre || []).find(x => x.cle === t.dataset.k); if (!it) return;
+    const n = j.items[it.cle] || 0;
+    const m = document.getElementById('modale');
+    m.querySelector('.boite').innerHTML = `<div class="${n ? '' : 'manque'}"><img referrerpolicy="no-referrer" src="${esc(it.grand)}" alt=""></div>
+      <h3>${esc(it.nom)}</h3><div class="muet">${esc(it.serie || '')}</div>
+      <p><span class="puce t${it.t}">${TN[it.t]}</span></p>
+      <p>${n ? `<b style="color:var(--or1)">Possédé${n > 1 ? ` en ${n} exemplaires` : ''}</b>` : 'Pas encore invoqué… <b>!invoque</b> pour tenter ta chance !'}</p>
+      <p class="muet" style="font-size:14px">Code d'échange : <code style="color:var(--or1);font-size:16px;user-select:all">${esc(codeObjet(it.cle))}</code><br>
+      ${n ? `ex. <code>!echange @pseudo ${esc(codeObjet(it.cle))} contre &lt;sa carte&gt;</code>` : `ex. <code>!echange @pseudo &lt;ta carte&gt; contre ${esc(codeObjet(it.cle))}</code>`}</p>`;
+    m.classList.add('on');
+  };
+}
+document.getElementById('modale').onclick = () => document.getElementById('modale').classList.remove('on');
+document.addEventListener('keydown', e => e.key === 'Escape' && document.getElementById('modale').classList.remove('on'));
+
+// ------------------------------------------------------------------ navigation
+document.getElementById('cherche').onsubmit = e => { e.preventDefault(); const v = document.getElementById('pseudo').value.trim().replace(/^@/, '').toLowerCase(); if (v) location.hash = v; };
+async function route(garderScroll) {
+  const login = decodeURIComponent(location.hash.slice(1)).trim().replace(/^@/, '').toLowerCase();
+  if (!garderScroll) window.scrollTo(0, 0);
+  if (login) await albumJoueur(login); else accueil();
+}
+// Données des joueurs : lues sur le Gist GitHub mis à jour par le bot (≈ toutes les minutes pendant le live)
+const GIST = { id: 'c83a06962ffc5c6ffee080274d7e3282', user: 'dokanlazyr11-droid' };
+async function chargerJoueurs() {
+  if (GIST.id && !GIST.id.startsWith('__')) {
+    try {
+      const r = await fetch(`https://api.github.com/gists/${GIST.id}`, { cache: 'no-store' });
+      if (r.ok) {
+        const f = (await r.json()).files['joueurs.json'];
+        if (f && !f.truncated) return JSON.parse(f.content);
+        if (f?.raw_url) return (await fetch(f.raw_url)).json();
+      }
+    } catch { }
+    try { // limite de l'API GitHub atteinte : copie brute (peut avoir quelques minutes de retard)
+      const r = await fetch(`https://gist.githubusercontent.com/${GIST.user}/${GIST.id}/raw/joueurs.json?t=${Date.now()}`);
+      if (r.ok) return r.json();
+    } catch { }
+  }
+  return charger('joueurs');
+}
+function majPied() {
+  const min = Math.round((Date.now() - J.maj) / 60000);
+  document.getElementById('pied').innerHTML = `Mis à jour ${min < 1 ? "à l'instant" : `il y a ${min < 60 ? min + ' min' : min < 2880 ? Math.round(min / 60) + ' h' : Math.round(min / 1440) + ' j'}`} (la page se rafraîchit toute seule) · images : TCGdex, AniList, PokeAPI, AmiiboAPI… · page de fan, non affiliée à Nintendo, The Pokémon Company, Riot, Blizzard, Supercell ni Twitch.`;
+}
+async function rafraichir() {
+  // pas pendant qu'on lit une fiche ou qu'on tape une recherche
+  if (document.hidden || document.getElementById('modale').classList.contains('on') || document.activeElement?.tagName === 'INPUT') return;
+  let nouveau; try { nouveau = await chargerJoueurs(); } catch { return; }
+  if (nouveau?.maj && nouveau.maj !== J.maj) { J = nouveau; const y = scrollY; await route(true); scrollTo(0, y); }
+  majPied();
+}
+(async () => {
+  try { J = await chargerJoueurs(); } catch { app.innerHTML = '<p class="muet" style="padding:30px 0">L\'album n\'est pas encore disponible, reviens pendant le live !</p>'; return; }
+  document.getElementById('sous-titre').textContent = 'le live de ' + J.chaine;
+  majPied();
+  addEventListener('hashchange', () => route());
+  document.addEventListener('visibilitychange', () => !document.hidden && rafraichir());
+  setInterval(rafraichir, 90000);
+  route();
+})();
+</script>
+</body>
+</html>
